@@ -1,3 +1,4 @@
+/* default styles */
 :root {
     color-scheme: light;
     font-family: system-ui, sans-serif;
@@ -22,20 +23,36 @@ h1, h2, h3 {
     overflow-wrap: anywhere;
 }
 
-h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
-h2 { font-size: 1.25rem; }
+h1 {
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
 
-p { margin: 0 0 0.75rem; }
-a { color: #245786; }
-a:hover { color: #173a59; }
+h2 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin: 0 0 0.75rem;
+}
+
+a {
+    color: #245786;
+}
+
+a:hover {
+    color: #173a59;
+}
 
 :focus-visible {
     outline: 2px solid #245786;
     outline-offset: 3px;
 }
 
-nav { margin-bottom: 1.25rem; }
+nav {
+    margin-bottom: 1.25rem;
+}
 
+/* staff account */
 .staff-account {
     display: flex;
     flex-wrap: wrap;
@@ -44,8 +61,11 @@ nav { margin-bottom: 1.25rem; }
     margin-bottom: 1.25rem;
 }
 
-.staff-account p, .staff-account form { margin: 0; }
+.staff-account p, .staff-account form {
+    margin: 0;
+}
 
+/* event and review cards */
 .event-card, .review-card {
     margin-block: 0.9rem;
     padding: clamp(0.9rem, 3vw, 1.35rem);
@@ -59,7 +79,7 @@ nav { margin-bottom: 1.25rem; }
     margin-bottom: 0;
 }
 
-.event-card--closed {
+.event-card-closed {
     background: #e9edf2;
     border-color: #cbd4df;
 }
@@ -76,11 +96,93 @@ nav { margin-bottom: 1.25rem; }
     font-weight: 650;
 }
 
-form { margin-block: 0.75rem; }
+/* event forms */
+.event-form {
+    display: grid;
+    gap: 0.4rem;
+    max-width: 36rem;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    border: 1px solid #d5dde7;
+    border-radius: 0.75rem;
+    background: #fff;
+}
 
-label { font-weight: 600; }
+.event-form label:not(:first-of-type) {
+    margin-top: 0.7rem;
+}
 
-input, select, textarea, button { font: inherit; }
+.event-form input:not([type="hidden"]), .event-form textarea {
+    width: 100%;
+    min-width: 0;
+}
+
+.event-form .field-error {
+    margin: 0;
+    color: #852727;
+    font-size: 0.9rem;
+}
+
+.event-form button[type="submit"] {
+    justify-self: start;
+    margin-top: 0.8rem;
+}
+
+/* feedback form */
+.feedback-form input[type="radio"][name="rating"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: #245786;
+    cursor: pointer;
+}
+
+.feedback-form label:has(> input[type="radio"][name="rating"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 3.25rem;
+    min-height: 2.75rem;
+    margin: 0 0.3rem 0.4rem 0;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid #8795a7;
+    border-radius: 0.5rem;
+    background: #fff;
+    cursor: pointer;
+}
+
+.feedback-form label:has(> input[type="radio"][name="rating"]):hover {
+    border-color: #245786;
+    background: #f0f5fa;
+}
+
+.feedback-form label:has(> input[type="radio"][name="rating"]:checked) {
+    border-color: #245786;
+    background: #dfedfb;
+    color: #173a59;
+}
+
+.feedback-form label:has(> input[type="radio"][name="rating"]:focus-visible) {
+    outline: 2px solid #245786;
+    outline-offset: 2px;
+}
+
+.feedback-form input[type="radio"][name="rating"]:focus-visible {
+    outline: none;
+}
+
+/* form styles */
+form {
+    margin-block: 0.75rem;
+}
+
+label {
+    font-weight: 600;
+}
+
+input, select, textarea, button {
+    font: inherit;
+}
 
 input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]):not([type="submit"]),
 select, textarea {
@@ -129,6 +231,7 @@ button:disabled, input[type="submit"]:disabled {
     cursor: default;
 }
 
+/* status and alert messages */
 [role="status"], [role="alert"] {
     padding: 0.55rem 0.8rem;
     border-radius: 0.4rem;

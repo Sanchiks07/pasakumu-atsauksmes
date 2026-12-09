@@ -16,7 +16,7 @@
     @if ($event->feedback_open)
         <h2>Sniegt atsauksmi</h2>
 
-        <form method="POST" action="{{ route('feedback.store', $event) }}">
+        <form method="POST" action="{{ route('feedback.store', $event) }}" class="feedback-form">
             @csrf
 
             <fieldset>
@@ -26,8 +26,7 @@
                 @for ($rating = 1; $rating <= 5; $rating++)
                     <label>
                         <input type="radio" name="rating" value="{{ $rating }}"
-                            @checked((string) old('rating') === (string) $rating)
-                            required>
+                            @checked((string) old('rating') === (string) $rating) required>
                         {{ $rating }}
                     </label>
                 @endfor
@@ -37,29 +36,23 @@
                 @enderror
             </fieldset>
 
-            <p>
-                <label for="liked">Kas Jums pasākumā patika?</label><br>
-                <textarea id="liked" name="liked" maxlength="2000">{{ old('liked') }}</textarea>
-                @error('liked')
-                    <span>{{ $message }}</span>
-                @enderror
-            </p>
+            <label for="liked">Kas Jums pasākumā patika?</label>
+            <textarea id="liked" name="liked" maxlength="2000">{{ old('liked') }}</textarea>
+            @error('liked')
+                <span>{{ $message }}</span>
+            @enderror
 
-            <p>
-                <label for="disliked">Kas Jums pasākumā nepatika?</label><br>
-                <textarea id="disliked" name="disliked" maxlength="2000">{{ old('disliked') }}</textarea>
-                @error('disliked')
-                    <span>{{ $message }}</span>
-                @enderror
-            </p>
+            <label for="disliked">Kas Jums pasākumā nepatika?</label>
+            <textarea id="disliked" name="disliked" maxlength="2000">{{ old('disliked') }}</textarea>
+            @error('disliked')
+                <span>{{ $message }}</span>
+            @enderror
 
-            <p>
-                <label for="improvements">Ko Jūs ieteiktu uzlabot nākamreiz?</label><br>
-                <textarea id="improvements" name="improvements" maxlength="2000">{{ old('improvements') }}</textarea>
-                @error('improvements')
-                    <span>{{ $message }}</span>
-                @enderror
-            </p>
+            <label for="improvements">Ko Jūs ieteiktu uzlabot nākamreiz?</label>
+            <textarea id="improvements" name="improvements" maxlength="2000">{{ old('improvements') }}</textarea>
+            @error('improvements')
+                <span>{{ $message }}</span>
+            @enderror
 
             <button type="submit">Iesniegt atsauksmi</button>
         </form>

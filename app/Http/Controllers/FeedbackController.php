@@ -8,7 +8,8 @@ use Illuminate\Http\Request;
 
 class FeedbackController extends Controller
 {
-    public function store(Request $request, Event $event): RedirectResponse {
+    public function store(Request $request, Event $event): RedirectResponse
+    {
         if (!$event->feedback_open) {
             return redirect()->route('events.show', $event);
         }
@@ -22,6 +23,8 @@ class FeedbackController extends Controller
 
         $event->feedback()->create($answers);
 
-        return redirect()->route('events.show', $event)->with('success', 'Paldies par atsauksmi!');
+        return redirect()
+            ->route('events.show', $event)
+            ->with('success', 'Paldies par atsauksmi!');
     }
 }

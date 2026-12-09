@@ -24,7 +24,7 @@
     <a href="{{ route('staff.create') }}">Pievienot pasākumu</a>
 
     @forelse ($events as $event)
-        <article>
+        <article @class(['event-card', 'event-card-closed' => ! $event->feedback_open])>
             <h2>{{ $event->title }}</h2>
             <p>{{ \Illuminate\Support\Carbon::parse($event->event_date)->format('d.m.Y.') }}</p>
             <a href="{{ route('staff.feedback', $event) }}">

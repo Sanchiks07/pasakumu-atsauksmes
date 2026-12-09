@@ -10,7 +10,7 @@
     <p>Izvēlieties pasākumu un pastāstiet, kā Jums tajā gāja.</p>
 
     @forelse ($events as $event)
-        <article>
+        <article class="event-card">
             <h2>{{ $event->title }}</h2>
             <p>{{ \Illuminate\Support\Carbon::parse($event->event_date)->format('d.m.Y.') }}</p>
             <p>{{ $event->description }}</p>
