@@ -29,4 +29,6 @@
 
         <button type="submit">Pieslēgties</button>
     </form>
+
+    <p>Demo staff account: <strong>staff@example.com</strong> with password <strong>password123</strong></p>
 </x-layout>
